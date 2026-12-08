@@ -192,8 +192,10 @@ def live_checks(lay: Layout, plan: Plan) -> list[str]:
         res = lay.run("doveconf", "-n")
         if res.returncode != 0:
             errors.append("doveconf -n failed:\n" + res.stderr.strip())
+        # -c reads the files on disk; without it sievec asks the running Dovecot, which still
+        # has the old settings (new sieve_plugins would be missing until the reload).
         for p in plan.sieve_files:
-            res = lay.run("sievec", str(p))
+            res = lay.run("sievec", "-c", str(lay.path("dovecot_conf")), str(p))
             if res.returncode != 0:
                 errors.append(f"sievec {p} failed:\n" + (res.stdout + res.stderr).strip())
     return errors

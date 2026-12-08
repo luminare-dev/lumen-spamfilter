@@ -12,6 +12,7 @@ from pathlib import Path
 DEFAULTS = {
     "config": "/etc/lumen-spamfilter/config.toml",
     "rspamd_confdir": "/etc/rspamd",
+    "dovecot_conf": "/etc/dovecot/dovecot.conf",
     "dovecot_local_conf": "/etc/dovecot/local.conf",
     "dovecot_keyhelp_dir": "/etc/dovecot/conf.keyhelp.d",
     "keyhelp_dir": "/etc/keyhelp",
